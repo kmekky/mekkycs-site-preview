@@ -243,6 +243,22 @@
   .secs li span{font-size:clamp(24px,2.1vw,32px)}
   .pbar{bottom:36px}
 }
+
+/* mobile: the pinned horizontal sequence becomes a stack of full-width panels, each one
+   entering on its own (no half-slid neighbours), so nothing is ever clipped at 390 */
+@media(max-width:899px){
+  .pin{height:auto}
+  .pinin{position:static;height:auto;overflow:visible}
+  .ptrack{display:block;width:auto;height:auto;transform:none!important}
+  .panel{width:auto;flex:none;height:auto;display:block;padding:60px 22px 52px;opacity:1;
+         border-top:1px solid rgba(246,239,231,.12);
+         clip-path:inset(calc((1 - var(--p,0))*10%) 0 0 0);
+         transform:translateY(calc((1 - var(--p,0))*16px))}
+  .panel>*{transform:none!important}
+  .panel .pbig{transform:none}
+  .pbar{display:none}
+  .svc li,.secs li{opacity:calc(.2 + .8*var(--p,0))}
+}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
@@ -276,13 +292,13 @@
 <section class="pin" id="pin" data-sec data-idx="٠٢">
   <div class="pinin">
     <div class="ptrack" id="ptrack">
-      <article class="panel">
+      <article class="panel" data-r>
         <p class="lab">٠١ · من نحن</p>
         <p class="pbig">شركة تعمل على <em>قرار</em> المؤسسة،<br>لا على التقرير الذي يوصف به القرار.</p>
         <p class="pp">مكي للاستشارات شركة مسجّلة في ولاية نيو مكسيكو الأمريكية، تعمل مع مجالس الإدارات والإدارات التنفيذية على ثلاثة أشياء: الاتجاه الذي تسير فيه المؤسسة، والهيكل الذي ينفّذه، والأرقام التي تُقاس بها النتيجة.</p>
         <p class="pmeta">ثلاثة أسئلة في كل مشروع: أين نقف، وإلى أين، ومن ينفّذ.</p>
       </article>
-      <article class="panel">
+      <article class="panel" data-r>
         <p class="lab">٠٢ · الخدمات</p>
         <ul class="svc">
           <li><i>٠١</i><b>التخطيط الاستراتيجي</b><span>تشخيص المؤسسة وأرقامها، ثم جملة اتجاه واحدة لأفق ثلاث سنوات، ثم خريطة مبادرات ومؤشرات يعتمدها المجلس ويُحاسَب عليها التنفيذ.</span></li>
@@ -290,7 +306,7 @@
           <li><i>٠٣</i><b>التحول الرقمي</b><span>ترتيب الأولويات: ما يُؤتمت أولًا، وما لا يستحق الأتمتة، ومن يملك القرار في كل مرحلة، وكيف تُقاس النتيجة بعد التشغيل.</span></li>
         </ul>
       </article>
-      <article class="panel">
+      <article class="panel" data-r>
         <p class="lab">٠٣ · القطاعات</p>
         <ul class="secs">
           <li><i>٠١</i>أسواق المال والبورصات</li>

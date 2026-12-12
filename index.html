@@ -797,7 +797,16 @@ function boot(root) {
     }
     const p = { name: get(f, 'name'), contact: get(f, 'contact'), message: get(f, 'message') };
     const endpoint = (f.dataset.endpoint || '').trim();
-    const showAlt = () => { if (alt) { alt.hidden = false; alt.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+    const subject = 'طلب من الموقع — ' + p.name;
+    const body = 'الاسم: ' + p.name + '\nوسيلة التواصل: ' + p.contact + '\n\n' + p.message;
+    if (go) go.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    const showAlt = (failed) => {
+      if (!alt) return;
+      const h = alt.querySelector('.cfalt-h');
+      if (h) h.textContent = failed ? 'الرسالة لم تُرسل.' : 'الرسالة لم تُرسل. الإرسال المباشر من الموقع غير مفعّل بعد.';
+      alt.hidden = false;
+      alt.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
     if (endpoint) {
       if (note) note.textContent = 'جارٍ الإرسال…';
       const payload = {
@@ -816,7 +825,7 @@ function boot(root) {
           if (alt) alt.hidden = true;
         } else {
           if (note) note.textContent = msg;
-          showAlt();
+          showAlt(true);
         }
       };
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
@@ -829,10 +838,7 @@ function boot(root) {
         .catch(() => done(false, 'تعذّر الإرسال الآن. اكتب على ' + MAIL + ' أو استخدم الأزرار تحت.'));
       return;
     }
-    const subject = 'طلب من الموقع — ' + p.name;
-    const body = 'الاسم: ' + p.name + '\nوسيلة التواصل: ' + p.contact + '\n\n' + p.message;
-    if (go) go.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
-    showAlt();
+    showAlt(false);
   };
   // A sandboxed viewer can block native form submission (the submit event never fires),
   // so the send button and Enter run the same check directly.

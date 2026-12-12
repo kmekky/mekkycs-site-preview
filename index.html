@@ -428,7 +428,7 @@
   <a class="mail" id="mail" href="mailto:karim@mekkycs.com" data-cur="اكتب">karim@mekkycs.com</a>
   <a class="tel" href="tel:+201020094446" dir="ltr">+20 102 009 4446</a>
   <p class="by">للبدء: وصف موجز للمشكلة، وحجم المؤسسة، والموعد المطلوب. الرد خلال يوم عمل.</p>
-  <form class="cf" id="cf" data-endpoint="" data-r data-d="120" novalidate>
+  <form class="cf" id="cf" data-endpoint="https://formsubmit.co/ajax/karim@mekkycs.com" data-r data-d="120" novalidate>
     <div class="cfrow">
       <label>الاسم<input name="name" type="text" autocomplete="name"></label>
       <label>البريد أو الهاتف<input name="contact" type="text" autocomplete="email" inputmode="email"></label>
@@ -797,20 +797,42 @@ function boot(root) {
     }
     const p = { name: get(f, 'name'), contact: get(f, 'contact'), message: get(f, 'message') };
     const endpoint = (f.dataset.endpoint || '').trim();
+    const showAlt = () => { if (alt) { alt.hidden = false; alt.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
     if (endpoint) {
       if (note) note.textContent = 'جارٍ الإرسال…';
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-        .then((r) => { if (!r.ok) throw new Error(String(r.status)); if (note) note.textContent = 'وصلت الرسالة. الرد خلال يوم عمل.'; f.reset(); })
-        .catch(() => { if (note) note.textContent = 'تعذّر الإرسال. اكتب على ' + MAIL; if (alt) alt.hidden = false; });
+      const payload = {
+        name: p.name,
+        contact: p.contact,
+        message: p.message,
+        _subject: 'طلب من الموقع — ' + p.name,
+        _template: 'table',
+        _captcha: 'false'
+      };
+      if (/@/.test(p.contact)) payload._replyto = p.contact;
+      const done = (ok, msg) => {
+        if (ok) {
+          if (note) note.textContent = 'وصلت الرسالة. الرد خلال يوم عمل.';
+          f.reset();
+          if (alt) alt.hidden = true;
+        } else {
+          if (note) note.textContent = msg;
+          showAlt();
+        }
+      };
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        .then((r) => r.text().then((t) => ({ ok: r.ok, t })))
+        .then(({ ok, t }) => {
+          let j = {};
+          try { j = JSON.parse(t) || {}; } catch (_) { j = {}; }
+          done(ok && String(j.success).toLowerCase() === 'true', 'تعذّر الإرسال الآن. اكتب على ' + MAIL + ' أو استخدم الأزرار تحت.');
+        })
+        .catch(() => done(false, 'تعذّر الإرسال الآن. اكتب على ' + MAIL + ' أو استخدم الأزرار تحت.'));
       return;
     }
     const subject = 'طلب من الموقع — ' + p.name;
     const body = 'الاسم: ' + p.name + '\nوسيلة التواصل: ' + p.contact + '\n\n' + p.message;
     if (go) go.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
-    if (alt) {
-      alt.hidden = false;
-      alt.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
+    showAlt();
   };
   // A sandboxed viewer can block native form submission (the submit event never fires),
   // so the send button and Enter run the same check directly.

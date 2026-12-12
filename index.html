@@ -764,26 +764,27 @@ function boot(root) {
   window.__set = (id, v) => { const el = q('#' + id); if (el) { el.value = v; (id[0] === 'a' ? c1 : c2)(); } };
 })();
 // ---- contact form: per-field validation, then a real way out (mailto + copy). No fake success.
+// Delegated from document so it also works when the form mounts after this module runs.
 (function () {
-  const f = document.querySelector('#cf');
-  if (!f) return;
-  const note = f.querySelector('#cfnote');
-  const alt = f.querySelector('#cfalt');
-  const go = f.querySelector('#cfaltgo');
-  const note2 = f.querySelector('#cfnote2');
   const MAIL = 'karim@mekkycs.com';
   const NAMES = { name: 'الاسم', contact: 'وسيلة التواصل', message: 'وصف موجز للمشكلة' };
-  const get = (n) => { const el = f.querySelector('[name="' + n + '"]'); return el ? (el.value || '').trim() : ''; };
-  f.addEventListener('input', (e) => {
-    const L = e.target.closest ? e.target.closest('label') : null;
+  const form = (t) => { const f = t && t.closest ? t.closest('form#cf') : null; return f; };
+  const get = (f, n) => { const el = f.querySelector('[name="' + n + '"]'); return el ? (el.value || '').trim() : ''; };
+  document.addEventListener('input', (e) => {
+    const f = form(e.target);
+    if (!f) return;
+    const L = e.target.closest('label');
     if (L) L.classList.remove('bad');
-    if (note.textContent) note.textContent = '';
+    const note = f.querySelector('#cfnote');
+    if (note && note.textContent) note.textContent = '';
   });
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    alt.hidden = true;
+  const run = (f) => {
+    const note = f.querySelector('#cfnote');
+    const alt = f.querySelector('#cfalt');
+    const go = f.querySelector('#cfaltgo');
+    if (alt) alt.hidden = true;
     f.querySelectorAll('label').forEach((L) => L.classList.remove('bad'));
-    const missing = ['name', 'contact', 'message'].filter((n) => !get(n));
+    const missing = ['name', 'contact', 'message'].filter((n) => !get(f, n));
     if (missing.length) {
       missing.forEach((n) => { const el = f.querySelector('[name="' + n + '"]'); const L = el && el.closest('label'); if (L) L.classList.add('bad'); });
       const first = f.querySelector('[name="' + missing[0] + '"]');
@@ -791,25 +792,53 @@ function boot(root) {
         try { first.focus({ preventScroll: true }); } catch (_) { first.focus(); }
         first.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
-      note.textContent = 'ناقص: ' + missing.map((n) => NAMES[n]).join('، ') + '.';
+      if (note) note.textContent = 'ناقص: ' + missing.map((n) => NAMES[n]).join('، ') + '.';
       return;
     }
-    const p = { name: get('name'), contact: get('contact'), message: get('message') };
+    const p = { name: get(f, 'name'), contact: get(f, 'contact'), message: get(f, 'message') };
     const endpoint = (f.dataset.endpoint || '').trim();
     if (endpoint) {
-      note.textContent = 'جارٍ الإرسال…';
+      if (note) note.textContent = 'جارٍ الإرسال…';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-        .then((r) => { if (!r.ok) throw new Error(String(r.status)); note.textContent = 'وصلت الرسالة. الرد خلال يوم عمل.'; f.reset(); })
-        .catch(() => { note.textContent = 'تعذّر الإرسال. اكتب على ' + MAIL; alt.hidden = false; });
+        .then((r) => { if (!r.ok) throw new Error(String(r.status)); if (note) note.textContent = 'وصلت الرسالة. الرد خلال يوم عمل.'; f.reset(); })
+        .catch(() => { if (note) note.textContent = 'تعذّر الإرسال. اكتب على ' + MAIL; if (alt) alt.hidden = false; });
       return;
     }
     const subject = 'طلب من الموقع — ' + p.name;
     const body = 'الاسم: ' + p.name + '\nوسيلة التواصل: ' + p.contact + '\n\n' + p.message;
-    go.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    alt.hidden = false;
-    alt.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (go) go.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    if (alt) {
+      alt.hidden = false;
+      alt.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  };
+  // A sandboxed viewer can block native form submission (the submit event never fires),
+  // so the send button and Enter run the same check directly.
+  document.addEventListener('submit', (e) => {
+    const f = form(e.target);
+    if (!f) return;
+    e.preventDefault();
+    run(f);
   });
-  f.querySelectorAll('.cp').forEach((b) => b.addEventListener('click', () => {
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('#cf button[type=submit]') : null;
+    if (!b) return;
+    e.preventDefault();
+    const f = form(b);
+    if (f) run(f);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return;
+    const f = form(e.target);
+    if (!f) return;
+    e.preventDefault();
+    run(f);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('.cp') : null;
+    if (!b) return;
+    const f = form(b);
+    const note2 = f ? f.querySelector('#cfnote2') : null;
     const v = b.dataset.copy || '';
     const done = () => { if (note2) note2.textContent = 'نُسخ: ' + v; };
     const fallback = () => {
@@ -821,7 +850,7 @@ function boot(root) {
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback);
     else fallback();
-  }));
+  });
 })();
 
 boot(document.getElementById("root").firstElementChild);</script></body></html>

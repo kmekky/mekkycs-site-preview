@@ -273,19 +273,19 @@
 }
 
 /* language switcher (fixed, stays visible in every chapter) */
-.langsw{position:fixed;top:14px;left:14px;z-index:80;display:flex;gap:3px;direction:ltr}
-.langsw button{font-family:'KufiM',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 7px;cursor:pointer;color:#cfc4b8;background:rgba(21,12,9,.72);border:1px solid rgba(246,239,231,.22);transition:color .2s,background .2s,border-color .2s}
+.langsw{position:fixed;top:16px;left:20px;z-index:80;display:flex;gap:4px;direction:ltr;flex:0 0 auto;max-width:none}
+.langsw button{flex:0 0 auto;white-space:nowrap;font-family:'KufiM',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 8px;cursor:pointer;color:#cfc4b8;background:rgba(21,12,9,.72);border:1px solid rgba(246,239,231,.22);transition:color .2s,background .2s,border-color .2s}
 .langsw button:hover{color:#f6efe7;border-color:rgba(246,239,231,.5)}
 .langsw button[aria-pressed=true]:hover{color:#150c09;background:#ff6b4a;border-color:#ff6b4a}
 .langsw button[aria-pressed=true]{background:#ff5a36;border-color:#ff5a36;color:#150c09}
-html[dir=ltr] .langsw{left:auto;right:14px}
+html[dir=ltr] .langsw{left:auto;right:20px}
 
 /* ---- LTR languages: same layout, mirrored type and direction */
 html[dir=ltr] .c1{direction:ltr}
 html[dir=ltr] .panel{direction:ltr}
 html[dir=ltr] .top .en{text-align:start}
-html[dir=rtl] .top{padding-left:112px}
-html[dir=ltr] .top{padding-right:112px}
+html[dir=rtl] .top{padding-left:128px}
+html[dir=ltr] .top{padding-right:128px}
 html[dir=ltr] .htitle{font-size:clamp(52px,18vw,140px);letter-spacing:-.02em}
 html[dir=ltr] .hsub{max-width:20em}
 html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01em}

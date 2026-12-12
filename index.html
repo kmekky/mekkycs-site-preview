@@ -271,6 +271,24 @@
   .pbar{display:none}
   .svc li,.secs li{opacity:calc(.2 + .8*var(--p,0))}
 }
+
+/* language switcher (fixed, stays visible in every chapter) */
+.langsw{position:fixed;top:14px;left:14px;z-index:80;display:flex;gap:3px;direction:ltr}
+.langsw button{font-family:'KufiM',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 7px;cursor:pointer;color:#cfc4b8;background:rgba(21,12,9,.72);border:1px solid rgba(246,239,231,.22);transition:color .2s,background .2s,border-color .2s}
+.langsw button:hover{color:#f6efe7;border-color:rgba(246,239,231,.5)}
+.langsw button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#150c09}
+html[dir=ltr] .langsw{left:auto;right:14px}
+
+/* ---- LTR languages: same layout, mirrored type and direction */
+html[dir=ltr] .c1{direction:ltr}
+html[dir=ltr] .panel{direction:ltr}
+html[dir=ltr] .top .en{text-align:start}
+html[dir=rtl] .top{padding-left:112px}
+html[dir=ltr] .top{padding-right:112px}
+html[dir=ltr] .htitle{font-size:clamp(52px,18vw,140px);letter-spacing:-.02em}
+html[dir=ltr] .hsub{max-width:20em}
+html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01em}
+@media (min-width:900px){html[dir=ltr] .htitle{font-size:clamp(90px,9vw,180px)}}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
@@ -306,7 +324,7 @@
     <div class="ptrack" id="ptrack">
       <article class="panel" data-r>
         <p class="lab">٠١ · من نحن</p>
-        <p class="pbig">شركة تعمل على <em>قرار</em> المؤسسة،<br>لا على التقرير الذي يوصف به القرار.</p>
+        <p class="pbig" data-i18n-html="شركة تعمل على <em>قرار</em> المؤسسة،<br>لا على التقرير الذي يوصف به القرار.">شركة تعمل على <em>قرار</em> المؤسسة،<br>لا على التقرير الذي يوصف به القرار.</p>
         <p class="pp">مكي للاستشارات شركة مسجّلة في ولاية نيو مكسيكو الأمريكية، تعمل مع مجالس الإدارات والإدارات التنفيذية على ثلاثة أشياء: الاتجاه الذي تسير فيه المؤسسة، والهيكل الذي ينفّذه، والأرقام التي تُقاس بها النتيجة.</p>
         <p class="pmeta">ثلاثة أسئلة في كل مشروع: أين نقف، وإلى أين، ومن ينفّذ.</p>
       </article>
@@ -364,7 +382,7 @@
 
 <section class="work" id="work" data-sec data-idx="٠٥">
   <p class="lab" data-r>٠٥ · أعمال ونتائج</p>
-  <p class="lead2" data-r>العمل ينتهي بوثائق قابلة للفحص،<br>لا بعرض تقديمي.</p>
+  <p class="lead2" data-r data-i18n-html="العمل ينتهي بوثائق قابلة للفحص،<br>لا بعرض تقديمي.">العمل ينتهي بوثائق قابلة للفحص،<br>لا بعرض تقديمي.</p>
   <dl class="ledger" id="ledger">
     <div><dt>خطة معتمدة</dt><dd>وثيقة واحدة: جملة الاتجاه، والمبادرات، والميزانية، والمؤشرات.</dd></div>
     <div><dt>خريطة مبادرات</dt><dd>لكل مبادرة مسؤول وتاريخ وميزانية.</dd></div>
@@ -387,7 +405,7 @@
 <section class="tool" id="tool" data-sec data-idx="٠٧">
   <div class="tglow" id="tglow"></div>
   <p class="lab" data-r>٠٧ · أدوات مجانية</p>
-  <h2 class="h2" data-r>أرقام على الشاشة.<br>بلا حفظ وبلا إرسال.</h2>
+  <h2 class="h2" data-r data-i18n-html="أرقام على الشاشة.<br>بلا حفظ وبلا إرسال.">أرقام على الشاشة.<br>بلا حفظ وبلا إرسال.</h2>
   <div class="calcs">
     <div class="calc" data-r data-d="80" id="t1">
       <p class="cth">العائد الحقيقي بعد التضخم</p>
@@ -412,7 +430,7 @@
       <p class="cnote" id="n2"></p>
     </div>
   </div>
-  <h3 class="h3" data-r>فحص الخطة.<br>ستة أسئلة، ستون ثانية.</h3>
+  <h3 class="h3" data-r data-i18n-html="فحص الخطة.<br>ستة أسئلة، ستون ثانية.">فحص الخطة.<br>ستة أسئلة، ستون ثانية.</h3>
   <p class="sub" data-r>أجب عن مؤسستك. النتيجة تظهر على الشاشة، ولا تُحفظ ولا تُرسل إلى أحد.</p>
   <div class="qs" id="qs"><div class="q" data-r data-dur="900"><span class="qn">١</span><div><small>الاتجاه</small><p>جملة واحدة مكتوبة تقول أين تكون المؤسسة بعد ثلاث سنوات، والمجلس متفق عليها.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div><div class="q" data-r data-dur="900"><span class="qn">٢</span><div><small>الأرقام</small><p>كل هدف له رقم وتاريخ، لا وصف.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div><div class="q" data-r data-dur="900"><span class="qn">٣</span><div><small>المسؤولية</small><p>كل مبادرة لها اسم شخص واحد مسؤول عنها.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div><div class="q" data-r data-dur="900"><span class="qn">٤</span><div><small>الميزانية</small><p>الميزانية مربوطة بالمبادرات، لا بالإدارات.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div><div class="q" data-r data-dur="900"><span class="qn">٥</span><div><small>المخاطر</small><p>نوقشت رسميًا حالة انخفاض الإيراد ٣٠٪.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div><div class="q" data-r data-dur="900"><span class="qn">٦</span><div><small>المراجعة</small><p>يوجد اجتماع ربع سنوي يغيّر الخطة فعلًا.</p><div class="opts"><button type="button" data-v="2">نعم</button><button type="button" data-v="1">جزئيًا</button><button type="button" data-v="0">لا</button></div></div></div></div>
   <div class="res" id="res">
@@ -424,7 +442,7 @@
 
 <section class="end" id="end" data-sec data-idx="٠٨">
   <p class="lab">٠٨ · تواصل</p>
-  <p class="big2" data-scrub>ما يُكتب <em>يُنفَّذ.</em></p>
+  <p class="big2" data-scrub data-i18n-html="ما يُكتب <em>يُنفَّذ.</em>">ما يُكتب <em>يُنفَّذ.</em></p>
   <a class="mail" id="mail" href="mailto:karim@mekkycs.com" data-cur="اكتب">karim@mekkycs.com</a>
   <a class="tel" href="tel:+201020094446" dir="ltr">+20 102 009 4446</a>
   <p class="by">للبدء: وصف موجز للمشكلة، وحجم المؤسسة، والموعد المطلوب. الرد خلال يوم عمل.</p>
@@ -461,7 +479,7 @@ function engine(root) {
   const $ = (s, r = root) => [...r.querySelectorAll(s)];
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const ease = (x) => 1 - Math.pow(1 - clamp(x), 4);
-  const ar = (n) => Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 0, useGrouping: false });
+  const ar = (n) => Number(n).toLocaleString((window.isAr && window.isAr()) ? 'ar-EG' : 'en-US', { maximumFractionDigits: 0, useGrouping: false });
   const S = { band: { top: 0, vh: 800 }, sy: 0, vh: 800, now: 0, ptr: { x: 0.5, y: 0.4 } };
   const hooks = [];
   let alive = true, t0 = performance.now(), last = null, raf = 0, ro, io, wrap;
@@ -570,6 +588,290 @@ function engine(root) {
   return { S, on: (h) => hooks.push(h), clamp, ease, ar, $, docTop, destroy, REC, FRAMED, STATIC, wake };
 }
 
+// ---- languages: ar (default, in the markup) / en / fr
+const I18N = {
+  'مكي للاستشارات': ['Mekky Consulting', 'Mekky Conseil'],
+  'تخطيط استراتيجي · أسواق مال · تحول رقمي': ['Strategy · Capital markets · Digital transformation', 'Stratégie · Marchés de capitaux · Transformation numérique'],
+  'قرار': ['Decision', 'Décision'],
+  'لا تقرير': ['Not a report', 'Pas un rapport'],
+  'عمل الشركة ينتهي بقرار مكتوب له تاريخ واسم ومسؤول.': ['The work ends with a written decision that carries a date, a name and an owner.', "Le travail se termine par une décision écrite, datée, nommée et portée par un responsable."],
+  'مرّر': ['Scroll', 'Défiler'],
+  'تخطيط استراتيجي': ['Strategy', 'Stratégie'],
+  'أسواق المال': ['Capital markets', 'Marchés de capitaux'],
+  'التحول الرقمي': ['Digital transformation', 'Transformation numérique'],
+  '٠١ · من نحن': ['01 · About us', '01 · À propos'],
+  '٠٢ · الخدمات': ['02 · Services', '02 · Services'],
+  '٠٣ · القطاعات': ['03 · Sectors', '03 · Secteurs'],
+  '٠٤ · المنهجية': ['04 · Method', '04 · Méthode'],
+  '٠٥ · أعمال ونتائج': ['05 · Work and results', '05 · Travaux et résultats'],
+  '٠٦ · لماذا نحن': ['06 · Why us', '06 · Pourquoi nous'],
+  '٠٧ · أدوات مجانية': ['07 · Free tools', '07 · Outils gratuits'],
+  '٠٨ · تواصل': ['08 · Contact', '08 · Contact'],
+  'لماذا نحن': ['Why us', 'Pourquoi nous'],
+  'مكي للاستشارات شركة مسجّلة في ولاية نيو مكسيكو الأمريكية، تعمل مع مجالس الإدارات والإدارات التنفيذية على ثلاثة أشياء: الاتجاه الذي تسير فيه المؤسسة، والهيكل الذي ينفّذه، والأرقام التي تُقاس بها النتيجة.': [
+    'Mekky Consulting is a company registered in the State of New Mexico, United States. We work with boards and executive teams on three things: the direction the institution takes, the structure that carries it out, and the numbers the result is measured by.',
+    "Mekky Consulting est une société enregistrée dans l'État du Nouveau-Mexique, aux États-Unis. Nous travaillons avec les conseils d'administration et les équipes dirigeantes sur trois points : la direction que prend l'organisation, la structure qui l'exécute, et les chiffres qui mesurent le résultat."
+  ],
+  'ثلاثة أسئلة في كل مشروع: أين نقف، وإلى أين، ومن ينفّذ.': ['Three questions in every engagement: where we stand, where we are going, and who carries it out.', 'Trois questions dans chaque mission : où nous en sommes, où nous allons, et qui exécute.'],
+  'التخطيط الاستراتيجي': ['Strategic planning', 'Planification stratégique'],
+  'تشخيص المؤسسة وأرقامها، ثم جملة اتجاه واحدة لأفق ثلاث سنوات، ثم خريطة مبادرات ومؤشرات يعتمدها المجلس ويُحاسَب عليها التنفيذ.': [
+    'A diagnosis of the institution and its numbers, then a single direction statement for a three-year horizon, then a map of initiatives and indicators the board adopts and holds execution to.',
+    "Un diagnostic de l'organisation et de ses chiffres, puis une phrase de direction unique à trois ans, puis une carte d'initiatives et d'indicateurs adoptée par le conseil, sur laquelle l'exécution est évaluée."
+  ],
+  'هيكل السوق ومنتجاته وبنيته التنظيمية، ودورة الإدراج والتداول والرقابة، مأخوذة من سوق يعمل لا من تقرير عنه.': [
+    'Market structure, products and regulatory framework, and the listing, trading and supervision cycle, taken from a market that operates rather than from a report about it.',
+    "La structure du marché, ses produits et son cadre réglementaire, ainsi que le cycle d'introduction, de négociation et de contrôle, tirés d'un marché en activité et non d'un rapport à son sujet."
+  ],
+  'ترتيب الأولويات: ما يُؤتمت أولًا، وما لا يستحق الأتمتة، ومن يملك القرار في كل مرحلة، وكيف تُقاس النتيجة بعد التشغيل.': [
+    'Setting priorities: what is automated first, what does not deserve automation, who owns the decision at each stage, and how the result is measured once it is running.',
+    "Fixer les priorités : ce qui est automatisé en premier, ce qui ne mérite pas de l'être, qui détient la décision à chaque étape, et comment le résultat est mesuré après la mise en service."
+  ],
+  'أسواق المال والبورصات': ['Capital markets and exchanges', 'Marchés de capitaux et bourses'],
+  'السلع والأسواق المنظّمة': ['Commodities and regulated markets', 'Matières premières et marchés régulés'],
+  'التجارة الداخلية والتجزئة': ['Domestic trade and retail', 'Commerce intérieur et distribution'],
+  'الخدمات المالية': ['Financial services', 'Services financiers'],
+  'القطاع الحكومي والتنظيمي': ['Public and regulatory sector', 'Secteur public et réglementaire'],
+  'العمل يبدأ من قطاع يُعرَف من داخله: السوق المنظّم، والتجارة، والسلع.': ['The work starts from a sector known from the inside: regulated markets, trade and commodities.', "Le travail part d'un secteur connu de l'intérieur : marchés régulés, commerce et matières premières."],
+  'أربع مراحل بترتيب لا يُختصر.': ['Four phases, in an order that cannot be shortened.', 'Quatre phases, dans un ordre qui ne se raccourcit pas.'],
+  'المرحلة ٠١ · ٤ أسابيع': ['Phase 01 · 4 weeks', 'Phase 01 · 4 semaines'],
+  'المرحلة ٠٢ · ٣ سنوات': ['Phase 02 · 3 years', 'Phase 02 · 3 ans'],
+  'المرحلة ٠٣ · ٩٠ يومًا': ['Phase 03 · 90 days', 'Phase 03 · 90 jours'],
+  'المرحلة ٠٤ · اسم واحد': ['Phase 04 · One name', 'Phase 04 · Un seul nom'],
+  'التشخيص': ['Diagnosis', 'Diagnostic'],
+  'القرار': ['Decision', 'Décision'],
+  'التنفيذ': ['Execution', 'Exécution'],
+  'المراجعة': ['Review', 'Revue'],
+  'أرقام المؤسسة ومقابلات الإدارة، تنتهي بصورة واحدة للمشكلة يتفق عليها الجميع.': ['The institution’s numbers and management interviews, ending in one picture of the problem everyone agrees on.', "Les chiffres de l'organisation et des entretiens avec la direction, aboutissant à une vision unique du problème, partagée par tous."],
+  'جملة اتجاه واحدة يعتمدها المجلس، وتُترجم إلى مبادرات لها مسؤول وميزانية ومؤشر.': ['A single direction statement the board adopts, translated into initiatives that each have an owner, a budget and an indicator.', "Une phrase de direction unique adoptée par le conseil, traduite en initiatives dotées chacune d'un responsable, d'un budget et d'un indicateur."],
+  'مكتب إدارة للخطة: ما تأخر، ولماذا، وما الذي يُلغى.': ['A plan management office: what is late, why, and what gets cancelled.', "Un bureau de pilotage du plan : ce qui est en retard, pourquoi, et ce qui est annulé."],
+  'مراجعة كل تسعين يومًا بجدول أعمال واحد: ما الذي نغيّره. ومسؤول واحد لكل مبادرة، مكتوب في الخطة، لا لجنة.': ['A review every ninety days with one agenda item: what we change. One owner per initiative, written into the plan, not a committee.', "Une revue tous les quatre-vingt-dix jours avec un seul ordre du jour : ce que nous changeons. Un responsable unique par initiative, inscrit dans le plan, pas un comité."],
+  'خطة معتمدة': ['Approved plan', 'Plan approuvé'],
+  'وثيقة واحدة: جملة الاتجاه، والمبادرات، والميزانية، والمؤشرات.': ['One document: the direction statement, the initiatives, the budget and the indicators.', "Un seul document : la phrase de direction, les initiatives, le budget et les indicateurs."],
+  'خريطة مبادرات': ['Initiative map', 'Carte des initiatives'],
+  'لكل مبادرة مسؤول وتاريخ وميزانية.': ['Every initiative has an owner, a date and a budget.', 'Chaque initiative a un responsable, une date et un budget.'],
+  'لوحة مؤشرات': ['Indicator dashboard', 'Tableau d’indicateurs'],
+  'خط أساس، وهدف، ودورية قياس.': ['A baseline, a target and a measurement cadence.', 'Une base de référence, une cible et une périodicité de mesure.'],
+  'وثيقة صلاحيات': ['Authority document', 'Document de délégation'],
+  'من يقرر، ومن يعتمد، ومن يُبلَّغ.': ['Who decides, who approves and who is informed.', 'Qui décide, qui approuve et qui est informé.'],
+  'النتيجة تُقاس بمؤشرات الخطة نفسها، وخط الأساس يُتفق عليه قبل البدء، فلا يُنسب تحسّن إلى الخطة إلا بما يظهر في الأرقام.': ['The result is measured by the plan’s own indicators, and the baseline is agreed before work starts, so no improvement is credited to the plan except what the numbers show.', "Le résultat est mesuré par les indicateurs du plan lui-même, et la base de référence est fixée avant le démarrage : aucune amélioration n'est attribuée au plan sinon par les chiffres."],
+  'الخبرة من داخل مؤسسة تعمل، لا من حولها: سوق منظّم، وتجارة داخلية، وسلع.': ['Experience from inside an operating institution, not from around one: a regulated market, domestic trade, commodities.', "Une expérience de l'intérieur d'une organisation en activité, et non de l'extérieur : un marché régulé, le commerce intérieur, les matières premières."],
+  'مستشار واحد مسؤول من التشخيص إلى آخر مراجعة، بلا فريق مبتدئ يتعلّم على حساب العميل.': ['One consultant accountable from diagnosis to the last review, with no junior team learning at the client’s expense.', "Un seul consultant responsable, du diagnostic à la dernière revue, sans équipe junior qui apprend aux frais du client."],
+  'الشركة تبقى بعد التسليم: المراجعة والمتابعة جزء من العمل، لا خدمة تُضاف.': ['The company stays after delivery: review and follow-up are part of the work, not an add-on.', "L'entreprise reste après la livraison : la revue et le suivi font partie du travail, pas d'un service additionnel."],
+  'لا توصية بلا رقم، ولا رقم بلا مصدر، ولا مبادرة بلا اسم.': ['No recommendation without a number, no number without a source, no initiative without a name.', "Aucune recommandation sans chiffre, aucun chiffre sans source, aucune initiative sans nom."],
+  'أرقام على الشاشة.<br>بلا حفظ وبلا إرسال.': ['Numbers on screen.<br>Nothing stored, nothing sent.', "Des chiffres à l'écran.<br>Rien n'est conservé, rien n'est envoyé."],
+  'العائد الحقيقي بعد التضخم': ['Real return after inflation', "Rendement réel après inflation"],
+  'حجم الصفقة': ['Position size', 'Taille de position'],
+  'المبلغ الابتدائي': ['Initial amount', 'Montant initial'],
+  'العائد السنوي ٪': ['Annual return %', 'Rendement annuel %'],
+  'التضخم السنوي ٪': ['Annual inflation %', 'Inflation annuelle %'],
+  'عدد السنوات': ['Number of years', "Nombre d'années"],
+  'رأس المال': ['Capital', 'Capital'],
+  'المخاطرة لكل صفقة ٪': ['Risk per trade %', 'Risque par opération %'],
+  'سعر الدخول': ['Entry price', "Prix d'entrée"],
+  'وقف الخسارة': ['Stop loss', 'Stop loss'],
+  'بالرقم': ['Nominal', 'Nominal'],
+  'بالقيمة': ['In real terms', 'En termes réels'],
+  'العائد الحقيقي': ['Real return', 'Rendement réel'],
+  'عدد الأسهم': ['Shares', 'Nombre de titres'],
+  'قيمة الصفقة': ['Position value', 'Valeur de la position'],
+  'الخسارة عند الوقف': ['Loss at stop', 'Perte au stop'],
+  'فحص الخطة.<br>ستة أسئلة، ستون ثانية.': ['Plan check.<br>Six questions, sixty seconds.', 'Contrôle du plan.<br>Six questions, soixante secondes.'],
+  'أجب عن مؤسستك. النتيجة تظهر على الشاشة، ولا تُحفظ ولا تُرسل إلى أحد.': ['Answer for your own institution. The result appears on screen; it is not stored and not sent to anyone.', "Répondez pour votre organisation. Le résultat s'affiche à l'écran ; il n'est ni conservé ni envoyé à quiconque."],
+  'الاتجاه': ['Direction', 'Direction'],
+  'الأرقام': ['Numbers', 'Chiffres'],
+  'المسؤولية': ['Ownership', 'Responsabilité'],
+  'الميزانية': ['Budget', 'Budget'],
+  'المخاطر': ['Risk', 'Risques'],
+  'جملة واحدة مكتوبة تقول أين تكون المؤسسة بعد ثلاث سنوات، والمجلس متفق عليها.': ['One written sentence stating where the institution will be in three years, agreed by the board.', "Une phrase écrite indiquant où l'organisation sera dans trois ans, approuvée par le conseil."],
+  'كل هدف له رقم وتاريخ، لا وصف.': ['Every goal has a number and a date, not a description.', 'Chaque objectif a un chiffre et une date, pas une description.'],
+  'كل مبادرة لها اسم شخص واحد مسؤول عنها.': ['Every initiative carries the name of one person accountable for it.', 'Chaque initiative porte le nom d’une seule personne responsable.'],
+  'الميزانية مربوطة بالمبادرات، لا بالإدارات.': ['The budget is tied to initiatives, not to departments.', 'Le budget est lié aux initiatives, non aux services.'],
+  'نوقشت رسميًا حالة انخفاض الإيراد ٣٠٪.': ['A 30% revenue decline has been formally discussed.', 'Une baisse de 30 % du chiffre d’affaires a été examinée formellement.'],
+  'يوجد اجتماع ربع سنوي يغيّر الخطة فعلًا.': ['A quarterly meeting exists that actually changes the plan.', 'Une réunion trimestrielle existe et modifie réellement le plan.'],
+  'نعم': ['Yes', 'Oui'],
+  'جزئيًا': ['Partly', 'En partie'],
+  'لا': ['No', 'Non'],
+  'أجب عن الأسئلة الستة': ['Answer the six questions', 'Répondez aux six questions'],
+  'النتيجة تظهر هنا.': ['The result appears here.', 'Le résultat apparaît ici.'],
+  'من جديد': ['Again', 'Recommencer'],
+  'فحص سريع للتفكير، وليس تقييمًا رسميًا ولا بديلًا عن مراجعة الخطة نفسها.': ['A quick check of your thinking, not a formal assessment and no substitute for reviewing the plan itself.', "Un contrôle rapide de votre raisonnement, sans valeur d'évaluation formelle ni de substitut à l'examen du plan lui-même."],
+  'للبدء: وصف موجز للمشكلة، وحجم المؤسسة، والموعد المطلوب. الرد خلال يوم عمل.': ['To start: a brief description of the problem, the size of the institution and the deadline. Reply within one working day.', "Pour commencer : une brève description du problème, la taille de l'organisation et l'échéance. Réponse sous un jour ouvré."],
+  'الاسم': ['Name', 'Nom'],
+  'البريد أو الهاتف': ['Email or phone', 'E-mail ou téléphone'],
+  'وصف موجز للمشكلة': ['Brief description of the problem', 'Brève description du problème'],
+  'إرسال': ['Send', 'Envoyer'],
+  'الرسالة لم تُرسل. الإرسال المباشر من الموقع غير مفعّل بعد.': ['The message was not sent. Direct sending from the site is not enabled yet.', "Le message n'a pas été envoyé. L'envoi direct depuis le site n'est pas encore activé."],
+  'افتح بريدك، الرسالة مكتوبة وجاهزة، وأرسلها بضغطة. أو انسخ البريد أو الرقم.': ['Open your mail app: the message is written and ready, send it in one tap. Or copy the email or the number.', "Ouvrez votre messagerie : le message est rédigé et prêt, envoyez-le en un geste. Ou copiez l'e-mail ou le numéro."],
+  'افتح البريد وأرسل الرسالة': ['Open mail and send', 'Ouvrir la messagerie et envoyer'],
+  'انسخ البريد': ['Copy email', "Copier l'e-mail"],
+  'انسخ الرقم': ['Copy number', 'Copier le numéro'],
+  'Mekky Consulting Services LLC · شركة مسجّلة في ولاية نيو مكسيكو، الولايات المتحدة.': ['Mekky Consulting Services LLC · Registered in the State of New Mexico, United States.', "Mekky Consulting Services LLC · Société enregistrée dans l'État du Nouveau-Mexique, aux États-Unis."],
+  // dynamic
+  'أجب عن الأسئلة الستة ({0} من {1})': ['Answer the six questions ({0} of {1})', 'Répondez aux six questions ({0} sur {1})'],
+  'خطة قابلة للتنفيذ': ['A plan you can execute', 'Un plan exécutable'],
+  'هيكل موجود، ينقصه انضباط': ['Structure in place, discipline missing', 'Structure en place, discipline absente'],
+  'رغبات أكثر من خطة': ['More wishes than a plan', 'Plus de souhaits que de plan'],
+  'ابدأ من «{0}»: {1}': ['Start with “{0}”: {1}', 'Commencez par « {0} » : {1}'],
+  'اكتب جملة الاتجاه في سطر واحد، واعرضها على المجلس قبل أي خطة تفصيلية.': ['Write the direction sentence in one line and put it to the board before any detailed plan.', "Écrivez la phrase de direction en une ligne et soumettez-la au conseil avant tout plan détaillé."],
+  'حوّل كل هدف إلى رقم وتاريخ. هدف بلا رقم لا يُحاسَب عليه أحد.': ['Turn every goal into a number and a date. A goal without a number holds no one accountable.', "Transformez chaque objectif en un chiffre et une date. Un objectif sans chiffre ne responsabilise personne."],
+  'سمِّ مسؤولًا واحدًا لكل مبادرة، حتى لو كانت بين إدارتين.': ['Name one owner per initiative, even when it spans two departments.', "Nommez un responsable unique par initiative, même lorsqu'elle traverse deux services."],
+  'اربط كل بند في الميزانية بمبادرة. البند الذي لا مبادرة له يُراجع.': ['Tie every budget line to an initiative. A line with no initiative gets reviewed.', "Reliez chaque ligne budgétaire à une initiative. Une ligne sans initiative est réexaminée."],
+  'ابدأ بسجل من عشر مخاطر، واختبر سيناريو هبوط الإيراد ٣٠٪ على الميزانية.': ['Start a register of ten risks and test a 30% revenue drop against the budget.', "Ouvrez un registre de dix risques et testez une baisse de 30 % du chiffre d'affaires sur le budget."],
+  'ثبّت اجتماعًا ربع سنويًا، وجدول أعماله الوحيد: ما الذي نغيّره.': ['Fix a quarterly meeting whose only agenda is: what we change.', "Fixez une réunion trimestrielle dont l'unique ordre du jour est : ce que nous changeons."],
+  'العائد أقل من التضخم: المبلغ يكبر بالرقم ويصغر بالقيمة.': ['The return is below inflation: the amount grows in number and shrinks in value.', "Le rendement est inférieur à l'inflation : le montant croît en nombre et diminue en valeur."],
+  'التضخم أكل {0}٪ من الرقم الاسمي في النهاية.': ['Inflation has eaten {0}% of the nominal amount by the end.', "L'inflation a absorbé {0} % du montant nominal au final."],
+  'وقف الخسارة لازم يكون أقل من سعر الدخول.': ['The stop loss must be below the entry price.', "Le stop loss doit être inférieur au prix d'entrée."],
+  'المخاطرة {0}٪ من رأس المال = {1}. الصفقة {2}٪ من المحفظة.': ['Risk of {0}% of capital = {1}. The position is {2}% of the portfolio.', "Risque de {0} % du capital = {1}. La position représente {2} % du portefeuille."],
+  'وسيلة التواصل': ['Contact', 'Contact'],
+  'ناقص: {0}.': ['Missing: {0}.', 'Manquant : {0}.'],
+  'جارٍ الإرسال…': ['Sending…', 'Envoi…'],
+  'وصلت الرسالة. الرد خلال يوم عمل.': ['Message received. Reply within one working day.', 'Message reçu. Réponse sous un jour ouvré.'],
+  'تعذّر الإرسال الآن. اكتب على {0} أو استخدم الأزرار تحت.': ['Sending failed. Write to {0} or use the buttons below.', "L'envoi a échoué. Écrivez à {0} ou utilisez les boutons ci-dessous."],
+  'الرسالة لم تُرسل.': ['The message was not sent.', "Le message n'a pas été envoyé."],
+  'نُسخ: {0}': ['Copied: {0}', 'Copié : {0}'],
+  'طلب من الموقع — {0}': ['Website enquiry — {0}', 'Demande depuis le site — {0}'],
+  'الاسم: {0}': ['Name: {0}', 'Nom : {0}'],
+  'وسيلة التواصل: {0}': ['Contact: {0}', 'Contact : {0}'],
+  'شركة تعمل على <em>قرار</em> المؤسسة،<br>لا على التقرير الذي يوصف به القرار.': [
+    'A firm that works on the <em>decision</em> of the institution,<br>not on the report that describes it.',
+    "Une entreprise qui travaille sur la <em>décision</em> de l'organisation,<br>pas sur le rapport qui la décrit."
+  ],
+  'العمل ينتهي بوثائق قابلة للفحص،<br>لا بعرض تقديمي.': ['The work ends in documents that can be checked,<br>not in a presentation.', 'Le travail se termine par des documents vérifiables,<br>pas par une présentation.'],
+  'ما يُكتب <em>يُنفَّذ.</em>': ['What is written is <em>carried out.</em>', 'Ce qui est écrit est <em>exécuté.</em>'],
+  '،': [', ', ', ']
+};
+
+const LANG_KEY = 'mcs-lang';
+const ARD = '٠١٢٣٤٥٦٧٨٩';
+const toLatin = (s) => s.replace(/[٠-٩]/g, (c) => String(ARD.indexOf(c))).replace(/٪/g, '%');
+const toArabic = (s) => s.replace(/[0-9]/g, (c) => ARD[+c]);
+
+function currentLang() {
+  try { const v = localStorage.getItem(LANG_KEY); return v === 'en' || v === 'fr' ? v : 'ar'; } catch (e) { return 'ar'; }
+}
+
+// translation of a dynamic string, with {0}… placeholders
+function L(key) {
+  const lang = currentLang();
+  if (lang === 'ar') return key.replace(/\{(\d+)\}/g, (m, i) => arguments[+i + 1] != null ? arguments[+i + 1] : m);
+  const row = I18N[key];
+  const out = row ? row[lang === 'en' ? 0 : 1] : key;
+  return out.replace(/\{(\d+)\}/g, (m, i) => arguments[+i + 1] != null ? arguments[+i + 1] : m);
+}
+
+const num = (v) => (currentLang() === 'ar' ? toArabic(String(v)) : toLatin(String(v)));
+
+function translateNode(node) {
+  const lang = currentLang();
+  if (node.__ar == null) node.__ar = node.nodeValue;
+  const base = node.__ar;
+  if (!base || !base.trim()) return;
+  const key = base.trim();
+  let out = base;
+  if (lang !== 'ar') {
+    const row = I18N[key];
+    if (row) out = row[lang === 'en' ? 0 : 1];
+    else out = toLatin(base);
+    out = toLatin(out);
+  } else {
+    out = base;
+  }
+  if (node.nodeValue !== out) node.nodeValue = out;
+}
+
+function translateTree(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { translateNode(root); return; }
+  if (root.nodeType !== 1) return;
+  const lang = currentLang();
+  const blocks = [];
+  if (root.getAttribute && root.getAttribute('data-i18n-html')) blocks.push(root);
+  if (root.querySelectorAll) blocks.push(...root.querySelectorAll('[data-i18n-html]'));
+  blocks.forEach((el) => {
+    const html = el.getAttribute('data-i18n-html');
+    if (!html || !I18N[html]) return;
+    if (el.__arHtml == null) el.__arHtml = el.innerHTML;
+    const want = lang === 'ar' ? el.__arHtml : toLatin(I18N[html][lang === 'en' ? 0 : 1]);
+    if (el.innerHTML !== want) el.innerHTML = want;
+  });
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(translateNode);
+  const els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
+  els.forEach((el) => {
+    ['placeholder', 'title', 'aria-label'].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (!v || !v.trim()) return;
+      const k = '__a_' + a;
+      if (el[k] == null) el[k] = v;
+      const row = I18N[el[k].trim()];
+      el.setAttribute(a, lang === 'ar' ? el[k] : (row ? toLatin(row[lang === 'en' ? 0 : 1]) : toLatin(el[k])));
+    });
+  });
+}
+
+function applyLang(lang) {
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  const de = document.documentElement;
+  de.setAttribute('lang', lang);
+  de.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  translateTree(document.body);
+  document.querySelectorAll('.langsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  window.__langIs = lang;
+  if (window.__recalc) window.__recalc();
+  if (window.__replan) window.__replan();
+  window.dispatchEvent(new CustomEvent('mcs:lang', { detail: lang }));
+}
+
+function mountSwitcher() {
+  if (document.querySelector('.langsw')) return;
+  const sw = document.createElement('div');
+  sw.className = 'langsw';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Language / اللغة');
+  [['ar', 'ع'], ['en', 'EN'], ['fr', 'FR']].forEach(([l, t]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.l = l;
+    b.textContent = t;
+    b.addEventListener('click', () => applyLang(l));
+    sw.appendChild(b);
+  });
+  document.body.appendChild(sw);
+}
+
+(function () {
+  const start = () => {
+    mountSwitcher();
+    applyLang(currentLang());
+    let queued = false;
+    const obs = new MutationObserver((muts) => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        muts.forEach((m) => {
+          if (m.type === 'characterData') translateNode(m.target);
+          else m.addedNodes.forEach((n) => translateTree(n));
+        });
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('mcs:lang', () => {
+      document.querySelectorAll('.langsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === currentLang())));
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+window.L = L;
+window.isAr = () => currentLang() === 'ar';
+window.__langIs = currentLang();
+window.num = num;
+window.__applyLang = applyLang;
+
 // @ts-nocheck
 function boot(root) {
   const E = engine(root);
@@ -611,7 +913,7 @@ function boot(root) {
     hslit.style.setProperty('--hz', (1.18 - 0.18 * open).toFixed(4));
     G.v += (G.t - G.v) * (1 - Math.exp(-dt / 320));
     ring.style.strokeDashoffset = (100 - G.v).toFixed(2);
-    pct.textContent = G.done ? ar(Math.round(G.v)) + '٪' : '—';
+    pct.textContent = G.done ? ar(Math.round(G.v)) + (window.isAr && window.isAr() ? '٪' : '%') : '—';
     tglow.style.opacity = (0.08 + 0.9 * (G.v / 100)).toFixed(3);
     if (STATIC) return;
     const sy = S.sy, vh = S.vhc || 800;
@@ -660,7 +962,7 @@ function boot(root) {
     const mid = sy + vh * 0.5;
     let curIdx = idxEls[0];
     idxEls.forEach((el) => { if (E.docTop(el) <= mid) curIdx = el; });
-    if (curIdx && railnum.textContent !== curIdx.dataset.idx) railnum.textContent = curIdx.dataset.idx;
+    if (curIdx) { const nv = window.num ? window.num(curIdx.dataset.idx) : curIdx.dataset.idx; if (railnum.textContent !== nv) railnum.textContent = nv; }
 
     if (seen) {
       cx += (px - cx) * 0.2; cy += (py - cy) * 0.2;
@@ -694,12 +996,12 @@ function boot(root) {
   function update() {
     const n = ans.filter((a) => a != null).length;
     G.done = n === Q.length;
-    if (!G.done) { G.t = 0; verdict.textContent = 'أجب عن الأسئلة الستة (' + ar(n) + ' من ' + ar(Q.length) + ')'; fix.textContent = 'النتيجة تظهر هنا.'; return; }
+    if (!G.done) { G.t = 0; verdict.textContent = L('أجب عن الأسئلة الستة ({0} من {1})', ar(n), ar(Q.length)); fix.textContent = L('النتيجة تظهر هنا.'); return; }
     const sum = ans.reduce((s, a) => s + a, 0);
     G.t = Math.round((sum / (Q.length * 2)) * 100);
-    verdict.textContent = G.t >= 75 ? 'خطة قابلة للتنفيذ' : G.t >= 45 ? 'هيكل موجود، ينقصه انضباط' : 'رغبات أكثر من خطة';
+    verdict.textContent = G.t >= 75 ? L('خطة قابلة للتنفيذ') : G.t >= 45 ? L('هيكل موجود، ينقصه انضباط') : L('رغبات أكثر من خطة');
     const w = ans.indexOf(Math.min(...ans));
-    fix.textContent = 'ابدأ من «' + ['الاتجاه', 'الأرقام', 'المسؤولية', 'الميزانية', 'المخاطر', 'المراجعة'][w] + '»: ' + Q[w][1];
+    fix.textContent = L('ابدأ من «{0}»: {1}', L(['الاتجاه', 'الأرقام', 'المسؤولية', 'الميزانية', 'المخاطر', 'المراجعة'][w]), L(Q[w][1]));
   }
   $('#again').addEventListener('click', () => {
     E.wake && E.wake(1600);
@@ -709,6 +1011,7 @@ function boot(root) {
   });
   update();
   window.__fill = (i, v) => { set(i, v); E.wake && E.wake(1600); };
+  window.__replan = () => { update(); };
   return E.destroy;
 }
 
@@ -716,15 +1019,15 @@ function boot(root) {
 (function () {
   const q = (s) => document.querySelector(s);
   const val = (id) => { const el = q('#' + id); return el ? (parseFloat((el.value || '0').replace(/[^0-9.]/g, '')) || 0) : 0; };
-  const f0 = (n) => Math.round(n).toLocaleString('ar-EG', { useGrouping: true });
-  const f1 = (n) => (Math.round(n * 10) / 10).toLocaleString('ar-EG', { maximumFractionDigits: 1 });
+  const f0 = (n) => Math.round(n).toLocaleString((window.isAr && window.isAr()) ? 'ar-EG' : (window.__langIs === 'fr' ? 'fr-FR' : 'en-US'), { useGrouping: true });
+  const f1 = (n) => (Math.round(n * 10) / 10).toLocaleString((window.isAr && window.isAr()) ? 'ar-EG' : (window.__langIs === 'fr' ? 'fr-FR' : 'en-US'), { maximumFractionDigits: 1 });
   function c1() {
     if (!q('#a1')) return;
     const A = val('a1'), R = val('a2') / 100, I = val('a3') / 100, Y = Math.min(Math.round(val('a4')), 40);
     const nom = A * Math.pow(1 + R, Y), real = A * Math.pow((1 + R) / (1 + I), Y), rr = ((1 + R) / (1 + I) - 1) * 100;
-    q('#o1').textContent = f0(nom); q('#o2').textContent = f0(real); q('#o3').textContent = f1(rr) + '٪';
-    q('#n1').textContent = rr < 0 ? 'العائد أقل من التضخم: المبلغ يكبر بالرقم ويصغر بالقيمة.'
-      : 'التضخم أكل ' + f0((1 - real / nom) * 100) + '٪ من الرقم الاسمي في النهاية.';
+    q('#o1').textContent = f0(nom); q('#o2').textContent = f0(real); q('#o3').textContent = f1(rr) + (window.isAr && window.isAr() ? '٪' : '%');
+    q('#n1').textContent = rr < 0 ? L('العائد أقل من التضخم: المبلغ يكبر بالرقم ويصغر بالقيمة.')
+      : L('التضخم أكل {0}٪ من الرقم الاسمي في النهاية.', f0((1 - real / nom) * 100));
   }
   function c2() {
     if (!q('#b1')) return;
@@ -733,8 +1036,8 @@ function boot(root) {
     const shares = per > 0 ? Math.floor((cap * risk) / per) : 0;
     const size = shares * entry;
     q('#q1').textContent = f0(shares); q('#q2').textContent = f0(size); q('#q3').textContent = f0(shares * per);
-    q('#n2').textContent = per <= 0 ? 'وقف الخسارة لازم يكون أقل من سعر الدخول.'
-      : 'المخاطرة ' + f1(risk * 100) + '٪ من رأس المال = ' + f0(cap * risk) + '. الصفقة ' + f1((size / cap) * 100) + '٪ من المحفظة.';
+    q('#n2').textContent = per <= 0 ? L('وقف الخسارة لازم يكون أقل من سعر الدخول.')
+      : L('المخاطرة {0}٪ من رأس المال = {1}. الصفقة {2}٪ من المحفظة.', f1(risk * 100), f0(cap * risk), f1((size / cap) * 100));
   }
   ['a1','a2','a3','a4'].forEach((id) => { const el = q('#' + id); if (el) el.addEventListener('input', c1); });
   ['b1','b2','b3','b4'].forEach((id) => { const el = q('#' + id); if (el) el.addEventListener('input', c2); });
@@ -762,12 +1065,14 @@ function boot(root) {
     io.observe(card);
   });
   window.__set = (id, v) => { const el = q('#' + id); if (el) { el.value = v; (id[0] === 'a' ? c1 : c2)(); } };
+  window.__recalc = () => { c1(); c2(); };
 })();
 // ---- contact form: per-field validation, then a real way out (mailto + copy). No fake success.
 // Delegated from document so it also works when the form mounts after this module runs.
 (function () {
   const MAIL = 'karim@mekkycs.com';
   const NAMES = { name: 'الاسم', contact: 'وسيلة التواصل', message: 'وصف موجز للمشكلة' };
+  const nm = (k) => L(NAMES[k]);
   const form = (t) => { const f = t && t.closest ? t.closest('form#cf') : null; return f; };
   const get = (f, n) => { const el = f.querySelector('[name="' + n + '"]'); return el ? (el.value || '').trim() : ''; };
   document.addEventListener('input', (e) => {
@@ -792,35 +1097,35 @@ function boot(root) {
         try { first.focus({ preventScroll: true }); } catch (_) { first.focus(); }
         first.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
-      if (note) note.textContent = 'ناقص: ' + missing.map((n) => NAMES[n]).join('، ') + '.';
+      if (note) note.textContent = L('ناقص: {0}.', missing.map(nm).join(L('،')));
       return;
     }
     const p = { name: get(f, 'name'), contact: get(f, 'contact'), message: get(f, 'message') };
     const endpoint = (f.dataset.endpoint || '').trim();
-    const subject = 'طلب من الموقع — ' + p.name;
-    const body = 'الاسم: ' + p.name + '\nوسيلة التواصل: ' + p.contact + '\n\n' + p.message;
+    const subject = L('طلب من الموقع — {0}', p.name);
+    const body = L('الاسم: {0}', p.name) + '\n' + L('وسيلة التواصل: {0}', p.contact) + '\n\n' + p.message;
     if (go) go.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
     const showAlt = (failed) => {
       if (!alt) return;
       const h = alt.querySelector('.cfalt-h');
-      if (h) h.textContent = failed ? 'الرسالة لم تُرسل.' : 'الرسالة لم تُرسل. الإرسال المباشر من الموقع غير مفعّل بعد.';
+      if (h) h.textContent = failed ? L('الرسالة لم تُرسل.') : L('الرسالة لم تُرسل. الإرسال المباشر من الموقع غير مفعّل بعد.');
       alt.hidden = false;
       alt.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
     if (endpoint) {
-      if (note) note.textContent = 'جارٍ الإرسال…';
+      if (note) note.textContent = L('جارٍ الإرسال…');
       const payload = {
         name: p.name,
         contact: p.contact,
         message: p.message,
-        _subject: 'طلب من الموقع — ' + p.name,
+        _subject: L('طلب من الموقع — {0}', p.name),
         _template: 'table',
         _captcha: 'false'
       };
       if (/@/.test(p.contact)) payload._replyto = p.contact;
       const done = (ok, msg) => {
         if (ok) {
-          if (note) note.textContent = 'وصلت الرسالة. الرد خلال يوم عمل.';
+          if (note) note.textContent = L('وصلت الرسالة. الرد خلال يوم عمل.');
           f.reset();
           if (alt) alt.hidden = true;
         } else {
@@ -833,9 +1138,9 @@ function boot(root) {
         .then(({ ok, t }) => {
           let j = {};
           try { j = JSON.parse(t) || {}; } catch (_) { j = {}; }
-          done(ok && String(j.success).toLowerCase() === 'true', 'تعذّر الإرسال الآن. اكتب على ' + MAIL + ' أو استخدم الأزرار تحت.');
+          done(ok && String(j.success).toLowerCase() === 'true', L('تعذّر الإرسال الآن. اكتب على {0} أو استخدم الأزرار تحت.', MAIL));
         })
-        .catch(() => done(false, 'تعذّر الإرسال الآن. اكتب على ' + MAIL + ' أو استخدم الأزرار تحت.'));
+        .catch(() => done(false, L('تعذّر الإرسال الآن. اكتب على {0} أو استخدم الأزرار تحت.', MAIL)));
       return;
     }
     showAlt(false);
@@ -868,7 +1173,7 @@ function boot(root) {
     const f = form(b);
     const note2 = f ? f.querySelector('#cfnote2') : null;
     const v = b.dataset.copy || '';
-    const done = () => { if (note2) note2.textContent = 'نُسخ: ' + v; };
+    const done = () => { if (note2) note2.textContent = L('نُسخ: {0}', v); };
     const fallback = () => {
       const t = document.createElement('textarea');
       t.value = v; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
